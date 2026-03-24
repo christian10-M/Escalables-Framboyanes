@@ -1,0 +1,21 @@
+<div class="pagina-contenido">
+  <app-barra-busqueda
+    placeholder="Buscar jugador..."
+    (textoCambia)="filtrar($event)">
+  </app-barra-busqueda>
+
+  <app-seccion-header titulo="Jugadores"></app-seccion-header>
+
+  <div class="cards-grid">
+    @for (j of filtrados; track j.id) {
+      <app-card-circulo
+        [nombre]="j.nombre"
+        [imagen]="j.imagen"
+        [link]="'/jugadores/' + j.id">
+      </app-card-circulo>
+    }
+    @if (filtrados.length === 0) {
+      <p class="sin-resultados">No se encontraron jugadores.</p>
+    }
+  </div>
+</div>

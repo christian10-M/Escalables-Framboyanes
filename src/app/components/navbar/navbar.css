@@ -1,0 +1,137 @@
+.navbar-framboyanes {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background-color: #8B0000;
+}
+
+/* Franja superior: escudo + login */
+.navbar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 24px;
+  position: relative;
+}
+
+.escudo-link img {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+  border-radius: 50%;
+  display: block;
+}
+
+.club-nombre {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.btn-login {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 8px 18px;
+  border: 2px solid white;
+  border-radius: 24px;
+  transition: all 0.25s;
+}
+.btn-login:hover {
+  background: white;
+  color: #8B0000;
+}
+.btn-login .icono {
+  font-size: 1.1rem;
+}
+
+/* Franja blanca con menú */
+.navbar-bottom {
+  background: white;
+  padding: 8px 24px;
+  display: flex;
+  justify-content: center;
+}
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 6px;
+}
+
+.nav-btn {
+  color: #8B0000;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 7px 18px;
+  border-radius: 24px;
+  text-decoration: none;
+  transition: all 0.2s;
+  border: 2px solid transparent;
+}
+.nav-btn:hover,
+.nav-btn.activo {
+  background: #8B0000;
+  color: white;
+}
+
+/* Hamburguesa */
+.hamburguesa {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 2rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+/* Menú móvil */
+.menu-movil {
+  background: #8B0000;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 16px;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, padding 0.3s;
+  padding: 0 16px;
+}
+.menu-movil.abierto {
+  max-height: 400px;
+  padding: 12px 16px;
+}
+
+.nav-btn-movil {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 10px 16px;
+  border-radius: 12px;
+  transition: background 0.2s;
+}
+.nav-btn-movil:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+@media (max-width: 768px) {
+  .nav-menu { display: none; }
+  .btn-login { display: none; }
+  .club-nombre { display: none; }
+  .hamburguesa { display: block; }
+}

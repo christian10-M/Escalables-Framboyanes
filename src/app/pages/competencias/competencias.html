@@ -1,0 +1,25 @@
+<div class="pagina-contenido">
+
+  <app-seccion-header titulo="Competencias" subtitulo="Activas"></app-seccion-header>
+  <div class="cards-grid">
+    @for (c of activas; track c.id) {
+      <app-card-circulo
+        [nombre]="c.nombre"
+        [imagen]="c.imagen"
+        [link]="'/competencias/' + c.id">
+      </app-card-circulo>
+    }
+  </div>
+
+  <app-seccion-header titulo="" subtitulo="Historial"></app-seccion-header>
+  <div class="cards-grid">
+    @for (c of pasadas; track c.id) {
+      <app-card-circulo
+        [nombre]="c.nombre"
+        [imagen]="c.imagen"
+        [link]="'/competencias/' + c.id">
+      </app-card-circulo>
+    }
+  </div>
+
+</div>

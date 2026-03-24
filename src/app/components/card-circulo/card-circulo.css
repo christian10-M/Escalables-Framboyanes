@@ -1,0 +1,32 @@
+.card-circulo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 180px;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transition: transform 0.25s;
+}
+.card-circulo:hover {
+  transform: translateY(-6px);
+}
+
+.card-circulo-foto {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background-color: #8B0000;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 4px 14px rgba(139,0,0,0.25);
+  margin-bottom: 12px;
+}
+
+.card-circulo-nombre {
+  margin: 0;
+  font-weight: 700;
+  color: #8B0000;
+  font-size: 0.95rem;
+  text-align: center;
+}

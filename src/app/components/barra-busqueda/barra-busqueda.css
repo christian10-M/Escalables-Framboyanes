@@ -1,0 +1,31 @@
+.barra-busqueda-wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 24px 16px 8px;
+}
+.barra-busqueda-input-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+}
+.busqueda-icono {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1rem;
+  pointer-events: none;
+}
+.busqueda-input {
+  width: 100%;
+  padding: 12px 16px 12px 42px;
+  border: 2px solid #8B0000;
+  border-radius: 28px;
+  font-size: 1rem;
+  outline: none;
+  transition: box-shadow 0.2s;
+  font-family: 'Segoe UI', sans-serif;
+}
+.busqueda-input:focus {
+  box-shadow: 0 0 0 3px rgba(139,0,0,0.15);
+}

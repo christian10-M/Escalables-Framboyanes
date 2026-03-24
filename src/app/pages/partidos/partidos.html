@@ -1,0 +1,26 @@
+<div class="pagina-contenido">
+  <app-barra-busqueda
+    placeholder="Buscar partido..."
+    (textoCambia)="filtrar($event)">
+  </app-barra-busqueda>
+
+  <app-seccion-header titulo="Partidos" subtitulo="Próximos partidos"></app-seccion-header>
+  <div class="cards-grid">
+    @for (p of proximosFiltrados; track p.id) {
+      <app-card-rect [titulo]="p.titulo" [detalle]="p.detalle" [imagen]="p.imagen" [link]="'/partidos'"></app-card-rect>
+    }
+    @if (proximosFiltrados.length === 0) {
+      <p class="sin-resultados">Sin resultados.</p>
+    }
+  </div>
+
+  <app-seccion-header titulo="" subtitulo="Últimos partidos"></app-seccion-header>
+  <div class="cards-grid">
+    @for (p of ultimosFiltrados; track p.id) {
+      <app-card-rect [titulo]="p.titulo" [detalle]="p.detalle" [imagen]="p.imagen" [link]="'/partidos'"></app-card-rect>
+    }
+    @if (ultimosFiltrados.length === 0) {
+      <p class="sin-resultados">Sin resultados.</p>
+    }
+  </div>
+</div>

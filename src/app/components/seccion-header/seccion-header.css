@@ -1,0 +1,22 @@
+.seccion-header {
+  margin: 48px 0 20px 0;
+}
+.seccion-titulo {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #8B0000;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border-left: 6px solid #8B0000;
+  padding-left: 14px;
+  margin: 0 0 8px 0;
+}
+.seccion-subtitulo {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #c0392b;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding-left: 20px;
+  margin: 0;
+}

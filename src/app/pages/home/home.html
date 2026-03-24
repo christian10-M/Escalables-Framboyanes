@@ -1,0 +1,53 @@
+<!-- PORTADA HERO -->
+<section class="hero">
+  <div class="hero-overlay">
+    <img src="assets/escudo.png" alt="Framboyanes FC" class="hero-escudo">
+    <h1 class="hero-titulo">FRAMBOYANES FC</h1>
+    <p class="hero-subtitulo">Pasión, esfuerzo y garra</p>
+    <a routerLink="/jugadores" class="hero-btn">Ver equipo</a>
+  </div>
+</section>
+
+<!-- CONTENIDO -->
+<div class="pagina-contenido">
+
+  <!-- COMPETENCIAS -->
+  <app-seccion-header titulo="Competencias"></app-seccion-header>
+  <div class="cards-grid">
+    @for (c of competencias; track c.id) {
+      <app-card-circulo
+        [nombre]="c.nombre"
+        [imagen]="c.imagen"
+        [link]="'/competencias'">
+      </app-card-circulo>
+    }
+    <a routerLink="/competencias" class="btn-ver-mas">Ver más</a>
+  </div>
+
+  <!-- JUGADORES -->
+  <app-seccion-header titulo="Jugadores"></app-seccion-header>
+  <div class="cards-grid">
+    @for (j of jugadores; track j.id) {
+      <app-card-circulo
+        [nombre]="j.nombre"
+        [imagen]="j.imagen"
+        [link]="'/jugadores/' + j.id">
+      </app-card-circulo>
+    }
+    <a routerLink="/jugadores" class="btn-ver-mas">Ver más</a>
+  </div>
+
+  <!-- NOTICIAS -->
+  <app-seccion-header titulo="Noticias"></app-seccion-header>
+  <div class="cards-grid">
+    @for (n of noticias; track n.id) {
+      <app-card-rect
+        [titulo]="n.titulo"
+        [imagen]="n.imagen"
+        [link]="'/noticias/' + n.id">
+      </app-card-rect>
+    }
+    <a routerLink="/noticias" class="btn-ver-mas">Ver más</a>
+  </div>
+
+</div>

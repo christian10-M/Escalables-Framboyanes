@@ -1,0 +1,12 @@
+<div class="barra-busqueda-wrapper">
+  <div class="barra-busqueda-input-wrap">
+    <span class="busqueda-icono">🔍</span>
+    <input
+      type="text"
+      [(ngModel)]="texto"
+      (input)="onInput()"
+      [placeholder]="placeholder"
+      class="busqueda-input"
+    >
+  </div>
+</div>

@@ -1,0 +1,14 @@
+<a class="card-rect" [routerLink]="link">
+  <div class="card-rect-imagen"
+       [style.backgroundImage]="imagen ? 'url(' + imagen + ')' : 'none'">
+    @if (!imagen) {
+      <div class="card-rect-placeholder">⚽</div>
+    }
+  </div>
+  <div class="card-rect-body">
+    <p class="card-rect-titulo">{{ titulo }}</p>
+    @if (detalle) {
+      <span class="card-rect-detalle">{{ detalle }}</span>
+    }
+  </div>
+</a>
