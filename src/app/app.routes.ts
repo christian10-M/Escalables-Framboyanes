@@ -5,6 +5,7 @@ import { Partidos } from './pages/partidos/partidos';
 import { Noticias } from './pages/noticias/noticias';
 import { Competencias } from './pages/competencias/competencias';
 import { Login } from './pages/login/login';
+import { JugadorDetalle } from './pages/jugador-detalle/jugador-detalle';
 
 export const routes: Routes = [
   { path: '',           component: Home },
@@ -13,5 +14,6 @@ export const routes: Routes = [
   { path: 'noticias',   component: Noticias },
   { path: 'competencias', component: Competencias },
   {path:'login', component: Login},
+  {path:'jugador-detalle', component:JugadorDetalle},
   { path: '**',         redirectTo: '' }
 ];
