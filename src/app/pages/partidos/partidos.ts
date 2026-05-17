@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { ApiService } from '../../services/api.service';
 import { CardRect } from '../../components/card-rect/card-rect';
 import { SeccionHeader } from '../../components/seccion-header/seccion-header';
 import { BarraBusqueda } from '../../components/barra-busqueda/barra-busqueda';
@@ -10,30 +11,34 @@ import { BarraBusqueda } from '../../components/barra-busqueda/barra-busqueda';
   templateUrl: './partidos.html',
   styleUrl: './partidos.css'
 })
-export class Partidos {
+export class Partidos implements OnInit {
 
-  proximos = [
-    { id: 1, titulo: 'Framboyanes vs Tigres', detalle: '28 Mar - 18:00', imagen: '' },
-    { id: 2, titulo: 'Framboyanes vs Leones', detalle: '05 Abr - 16:00', imagen: '' },
-    { id: 3, titulo: 'Framboyanes vs Águilas', detalle: '12 Abr - 19:00', imagen: '' },
-  ];
+  proximos: any[] = [];
+  ultimos: any[] = [];
+  proximosFiltrados: any[] = [];
+  ultimosFiltrados: any[] = [];
 
-  ultimos = [
-    { id: 4, titulo: 'Framboyanes 2 - 1 Rayos', detalle: 'Victoria', imagen: '' },
-    { id: 5, titulo: 'Venados 0 - 0 Framboyanes', detalle: 'Empate', imagen: '' },
-    { id: 6, titulo: 'Framboyanes 3 - 2 Cóndores', detalle: 'Victoria', imagen: '' },
-  ];
+  constructor(private api: ApiService) {}
 
-  proximosFiltrados = [...this.proximos];
-  ultimosFiltrados = [...this.ultimos];
+  ngOnInit() {
+    this.api.getPartidos().subscribe({
+      next: (data) => {
+        this.proximos = data.filter((p: any) => !p.jugado);
+        this.ultimos  = data.filter((p: any) =>  p.jugado);
+        this.proximosFiltrados = [...this.proximos];
+        this.ultimosFiltrados  = [...this.ultimos];
+      },
+      error: (e) => console.error(e)
+    });
+  }
 
   filtrar(texto: string) {
     const t = texto.toLowerCase();
     this.proximosFiltrados = this.proximos.filter(p =>
-      p.titulo.toLowerCase().includes(t)
+      p.rival.toLowerCase().includes(t)
     );
     this.ultimosFiltrados = this.ultimos.filter(p =>
-      p.titulo.toLowerCase().includes(t)
+      p.rival.toLowerCase().includes(t)
     );
   }
 }

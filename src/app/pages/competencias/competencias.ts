@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { ApiService } from '../../services/api.service';
 import { CardCirculo } from '../../components/card-circulo/card-circulo';
 import { SeccionHeader } from '../../components/seccion-header/seccion-header';
 
@@ -9,16 +10,20 @@ import { SeccionHeader } from '../../components/seccion-header/seccion-header';
   templateUrl: './competencias.html',
   styleUrl: './competencias.css'
 })
-export class Competencias {
+export class Competencias implements OnInit {
 
-  activas = [
-    { id: 1, nombre: 'Liga Municipal', imagen: '' },
-    { id: 2, nombre: 'Copa Regional', imagen: '' },
-    { id: 3, nombre: 'Torneo Apertura', imagen: '' },
-  ];
+  activas: any[] = [];
+  pasadas: any[] = [];
 
-  pasadas = [
-    { id: 4, nombre: 'Liga 2023', imagen: '' },
-    { id: 5, nombre: 'Copa Clausura 2023', imagen: '' },
-  ];
+  constructor(private api: ApiService) {}
+
+  ngOnInit() {
+    this.api.getCompetencias().subscribe({
+      next: (data) => {
+        this.activas = data.filter((c: any) => c.activa);
+        this.pasadas = data.filter((c: any) => !c.activa);
+      },
+      error: (e) => console.error(e)
+    });
+  }
 }

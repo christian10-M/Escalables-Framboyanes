@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { ApiService } from '../../services/api.service';
 import { CardRect } from '../../components/card-rect/card-rect';
 import { CardCirculo } from '../../components/card-circulo/card-circulo';
 import { SeccionHeader } from '../../components/seccion-header/seccion-header';
@@ -11,23 +12,17 @@ import { SeccionHeader } from '../../components/seccion-header/seccion-header';
   templateUrl: './home.html',
   styleUrl: './home.css'
 })
-export class Home {
+export class Home implements OnInit {
 
-  jugadores = [
-    { id: 1, nombre: 'Jugador 1', imagen: '' },
-    { id: 2, nombre: 'Jugador 2', imagen: '' },
-    { id: 3, nombre: 'Jugador 3', imagen: '' },
-  ];
+  jugadores:    any[] = [];
+  noticias:     any[] = [];
+  competencias: any[] = [];
 
-  noticias = [
-    { id: 1, titulo: 'Noticia destacada 1', imagen: '' },
-    { id: 2, titulo: 'Noticia destacada 2', imagen: '' },
-    { id: 3, titulo: 'Noticia destacada 3', imagen: '' },
-  ];
+  constructor(private api: ApiService) {}
 
-  competencias = [
-    { id: 1, nombre: 'Liga Municipal', imagen: '' },
-    { id: 2, nombre: 'Copa Regional', imagen: '' },
-    { id: 3, nombre: 'Torneo Apertura', imagen: '' },
-  ];
+  ngOnInit() {
+    this.api.getJugadores().subscribe(data    => this.jugadores    = data.slice(0, 3));
+    this.api.getNoticias().subscribe(data     => this.noticias     = data.slice(0, 3));
+    this.api.getCompetencias().subscribe(data => this.competencias = data.slice(0, 3));
+  }
 }

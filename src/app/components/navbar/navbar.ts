@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-navbar',
@@ -9,6 +10,9 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   styleUrl: './navbar.css'
 })
 export class Navbar {
+  
+  constructor(public auth: AuthService) {}
+
   menuAbierto = false;
 
   toggleMenu() {
@@ -18,4 +22,6 @@ export class Navbar {
   cerrarMenu() {
     this.menuAbierto = false;
   }
+
+  
 }

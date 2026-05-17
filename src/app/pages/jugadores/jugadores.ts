@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { ApiService } from '../../services/api.service';
 import { CardCirculo } from '../../components/card-circulo/card-circulo';
 import { SeccionHeader } from '../../components/seccion-header/seccion-header';
 import { BarraBusqueda } from '../../components/barra-busqueda/barra-busqueda';
@@ -10,18 +11,22 @@ import { BarraBusqueda } from '../../components/barra-busqueda/barra-busqueda';
   templateUrl: './jugadores.html',
   styleUrl: './jugadores.css'
 })
-export class Jugadores {
+export class Jugadores implements OnInit {
 
-  todos = [
-    { id: 1, nombre: 'Jugador 1', imagen: '' },
-    { id: 2, nombre: 'Jugador 2', imagen: '' },
-    { id: 3, nombre: 'Jugador 3', imagen: '' },
-    { id: 4, nombre: 'Jugador 4', imagen: '' },
-    { id: 5, nombre: 'Jugador 5', imagen: '' },
-    { id: 6, nombre: 'Jugador 6', imagen: '' },
-  ];
+  todos: any[] = [];
+  filtrados: any[] = [];
 
-  filtrados = [...this.todos];
+  constructor(private api: ApiService) {}
+
+  ngOnInit() {
+    this.api.getJugadores().subscribe({
+      next: (data) => {
+        this.todos = data;
+        this.filtrados = data;
+      },
+      error: (e) => console.error(e)
+    });
+  }
 
   filtrar(texto: string) {
     const t = texto.toLowerCase();

@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { ApiService } from '../../services/api.service';
 import { CardRect } from '../../components/card-rect/card-rect';
 import { SeccionHeader } from '../../components/seccion-header/seccion-header';
 import { BarraBusqueda } from '../../components/barra-busqueda/barra-busqueda';
@@ -10,16 +11,22 @@ import { BarraBusqueda } from '../../components/barra-busqueda/barra-busqueda';
   templateUrl: './noticias.html',
   styleUrl: './noticias.css'
 })
-export class Noticias {
+export class Noticias implements OnInit {
 
-  todas = [
-    { id: 1, titulo: 'Gran victoria ante los Tigres', imagen: '' },
-    { id: 2, titulo: 'Nuevo fichaje para la temporada', imagen: '' },
-    { id: 3, titulo: 'Convocatoria para el torneo regional', imagen: '' },
-    { id: 4, titulo: 'Entrenamiento especial esta semana', imagen: '' },
-  ];
+  todas: any[] = [];
+  filtradas: any[] = [];
 
-  filtradas = [...this.todas];
+  constructor(private api: ApiService) {}
+
+  ngOnInit() {
+    this.api.getNoticias().subscribe({
+      next: (data) => {
+        this.todas = data;
+        this.filtradas = data;
+      },
+      error: (e) => console.error(e)
+    });
+  }
 
   filtrar(texto: string) {
     const t = texto.toLowerCase();

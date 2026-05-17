@@ -1,0 +1,6 @@
+@if (auth.esAdmin()) {
+  <div class="admin-acciones">
+    <a [routerLink]="rutaEditar" class="btn-admin editar">✏️ Editar</a>
+    <button class="btn-admin eliminar" (click)="confirmarEliminar()">🗑️ Eliminar</button>
+  </div>
+}

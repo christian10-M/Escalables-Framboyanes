@@ -1,0 +1,25 @@
+.admin-acciones {
+  display: flex;
+  gap: 10px;
+  margin: 16px 0;
+}
+.btn-admin {
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.btn-admin.editar {
+  background: #8B0000;
+  color: white;
+}
+.btn-admin.editar:hover { background: #a91010; }
+.btn-admin.eliminar {
+  background: #333;
+  color: white;
+}
+.btn-admin.eliminar:hover { background: #555; }

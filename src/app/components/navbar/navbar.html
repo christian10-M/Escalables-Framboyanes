@@ -8,9 +8,15 @@
 
     <span class="club-nombre">Framboyanes FC</span>
 
-    <a routerLink="/login" class="btn-login">
-      <span class="icono">👤</span> Login
-    </a>
+    @if (auth.estaLogueado()) {
+  <div class="nav-usuario">
+    <span class="nav-nombre">👤 {{ auth.getNombre() }}</span>
+    <button class="nav-logout" (click)="auth.logout()">Salir</button>
+  </div>
+  } @else {
+    <a routerLink="/login" class="nav-login">👤 Login</a>
+  }
+
 
     <button class="hamburguesa" (click)="toggleMenu()">☰</button>
   </div>
@@ -24,7 +30,6 @@
       <li><a routerLink="/partidos"     routerLinkActive="activo" class="nav-btn">Partidos</a></li>
       <li><a routerLink="/jugadores"    routerLinkActive="activo" class="nav-btn">Jugadores</a></li>
       <li><a routerLink="/noticias"     routerLinkActive="activo" class="nav-btn">Noticias</a></li>
-      <li><a routerLink="/multimedia"   routerLinkActive="activo" class="nav-btn">Multimedia</a></li>
     </ul>
   </div>
 
@@ -37,6 +42,5 @@
   <a routerLink="/partidos"     (click)="cerrarMenu()" class="nav-btn-movil">Partidos</a>
   <a routerLink="/jugadores"    (click)="cerrarMenu()" class="nav-btn-movil">Jugadores</a>
   <a routerLink="/noticias"     (click)="cerrarMenu()" class="nav-btn-movil">Noticias</a>
-  <a routerLink="/multimedia"   (click)="cerrarMenu()" class="nav-btn-movil">Multimedia</a>
   <a routerLink="/login"        (click)="cerrarMenu()" class="nav-btn-movil">Login</a>
 </div>

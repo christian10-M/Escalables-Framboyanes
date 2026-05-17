@@ -1,0 +1,28 @@
+<div class="login-page">
+  <div class="login-card">
+
+    <img src="assets/escudo.png" alt="Framboyanes FC" class="login-escudo">
+    <h2 class="login-titulo">FRAMBOYANES FC</h2>
+    <p class="login-sub">Inicia sesión en tu cuenta</p>
+
+    <div class="campo">
+      <label>Correo electrónico</label>
+      <input type="email" [(ngModel)]="email" placeholder="correo@ejemplo.com">
+    </div>
+
+    <div class="campo">
+      <label>Contraseña</label>
+      <input type="password" [(ngModel)]="password" placeholder="••••••••">
+    </div>
+
+    @if (error) {
+      <p class="error-msg">{{ error }}</p>
+    }
+
+    <button class="btn-entrar" (click)="entrar()" [disabled]="cargando">
+      {{ cargando ? 'Entrando...' : 'Entrar' }}
+    </button>
+
+    <a routerLink="/" class="link-volver">← Volver al inicio</a>
+  </div>
+</div>
