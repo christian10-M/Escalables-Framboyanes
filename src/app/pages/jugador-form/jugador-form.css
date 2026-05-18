@@ -1,0 +1,150 @@
+.pagina-contenido {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 40px 24px 60px;
+}
+.form-titulo {
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: #8B0000;
+  margin-bottom: 24px;
+}
+.form-card {
+  background: white;
+  border: 2px solid #8B0000;
+  border-radius: 12px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.campo label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #333;
+}
+.campo input, .campo select {
+  padding: 11px 14px;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  font-size: 0.97rem;
+  outline: none;
+  transition: border 0.2s;
+}
+.campo input:focus, .campo select:focus { border-color: #8B0000; }
+.fila-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.error-msg {
+  color: #c0392b;
+  font-size: 0.88rem;
+  text-align: center;
+}
+.form-botones {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+.btn-guardar {
+  padding: 12px 28px;
+  background: #8B0000;
+  color: white;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-guardar:hover:not(:disabled) { background: #a91010; }
+.btn-guardar:disabled { opacity: 0.6; }
+.btn-cancelar {
+  padding: 12px 28px;
+  background: #eee;
+  color: #333;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.btn-cancelar:hover { background: #ddd; }
+
+/* FOTO */
+.campo-foto {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px;
+  background: #fafafa;
+  border-radius: 10px;
+  border: 1.5px dashed #ddd;
+}
+.foto-preview {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: #eee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 3px solid #8B0000;
+}
+.foto-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.foto-placeholder { font-size: 2.5rem; }
+.btn-foto {
+  display: inline-block;
+  padding: 9px 20px;
+  background: #8B0000;
+  color: white;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-foto:hover { background: #a91010; }
+.foto-hint { color: #aaa; font-size: 0.78rem; margin: 6px 0 0; }
+
+/* CHIPS posiciones secundarias */
+.chips-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+.chip {
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1.5px solid #ddd;
+  background: white;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 500;
+}
+.chip:hover { border-color: #8B0000; color: #8B0000; }
+.chip-activo {
+  background: #8B0000;
+  color: white;
+  border-color: #8B0000;
+}
+
+/* FILA DE 3 */
+.fila-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+}

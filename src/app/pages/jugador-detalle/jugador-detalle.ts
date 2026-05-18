@@ -1,12 +1,13 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
+import { DatePipe } from '@angular/common';
 import { ApiService } from '../../services/api.service';
 import { AdminAcciones } from '../../components/admin-acciones/admin-acciones';
 
 @Component({
   selector: 'app-jugador-detalle',
   standalone: true,
-  imports: [AdminAcciones, RouterLink],
+  imports: [AdminAcciones, DatePipe],
   templateUrl: './jugador-detalle.html',
   styleUrl: './jugador-detalle.css'
 })

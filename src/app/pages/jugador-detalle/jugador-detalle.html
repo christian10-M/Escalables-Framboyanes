@@ -3,78 +3,104 @@
 }
 
 @if (!cargando && jugador) {
-  <!-- FOTO BANNER -->
-  <div class="banner">
-    <img [src]="jugador.imagen || 'assets/placeholder.png'" alt="foto jugador" class="banner-img">
-    <div class="avatar-wrap">
-      <img [src]="jugador.imagen || 'assets/escudo.png'" alt="avatar" class="avatar">
-    </div>
-  </div>
-
   <div class="pagina-contenido">
 
-    <!-- NOMBRE + POSICIÓN -->
-    <div class="nombre-row">
-      <h1 class="jugador-nombre">{{ jugador.nombre }}</h1>
-      <span class="badge-pos">{{ jugador.posicion?.substring(0,3).toUpperCase() }}</span>
-      <span class="dorsal">#{{ jugador.dorsal }}</span>
-    </div>
-
-    <!-- Botones admin -->
-    <app-admin-acciones
-      [rutaEditar]="'/jugadores/' + jugador._id + '/editar'"
-      (eliminar)="eliminar()">
-    </app-admin-acciones>
-
-    <!-- CARD INFO -->
-    <div class="card-info">
-      <div class="info-grid">
-        <div>
-          <p class="info-label">Nombre Completo</p>
-          <p class="info-valor">{{ jugador.nombre }}</p>
-        </div>
-        <div>
-          <p class="info-label text-verde">Posición Natural</p>
-          <p class="info-valor">{{ jugador.posicion }}</p>
-        </div>
-        <div class="info-icono">
-          <span>👕</span>
-          <p class="info-valor">{{ jugador.dorsal }}</p>
-        </div>
-
-        <div>
-          <p class="info-label">Apodo</p>
-          <p class="info-valor">{{ jugador.apodo || '—' }}</p>
-        </div>
-        <div>
-          <p class="info-label text-verde">Posiciones Secundarias</p>
-          @for (pos of jugador.posicionesSecundarias; track pos) {
-            <p class="info-valor">{{ pos }}</p>
+    <!-- CABECERA: foto + nombre -->
+    <div class="jugador-cabecera">
+      <div class="jugador-avatar">
+        <img [src]="jugador.imagen || 'assets/escudo.png'" alt="foto jugador">
+      </div>
+      <div class="jugador-titulo">
+        <h1 class="jugador-nombre">{{ jugador.nombre }}</h1>
+        <div class="jugador-badges">
+          @if (jugador.posicion) {
+            <span class="badge-pos">{{ jugador.posicion.substring(0,3).toUpperCase() }}</span>
+          }
+          @if (jugador.dorsal) {
+            <span class="dorsal">#{{ jugador.dorsal }}</span>
+          }
+          @if (jugador.apodo) {
+            <span class="apodo">"{{ jugador.apodo }}"</span>
           }
         </div>
-        <div class="info-icono">
-          <span>📏</span>
-          <p class="info-valor">{{ jugador.altura ? jugador.altura + ' cm' : '—' }}</p>
+
+        <!-- Botones admin -->
+        <app-admin-acciones
+          [rutaEditar]="'/jugadores/' + jugador._id + '/editar'"
+          (eliminar)="eliminar()">
+        </app-admin-acciones>
+      </div>
+    </div>
+
+    <!-- CARD INFO PERSONAL -->
+    <div class="card-info">
+      <div class="info-grid">
+
+        <div class="info-item">
+          <span class="info-label">Nombre Completo</span>
+          <span class="info-valor">{{ jugador.nombre }}</span>
         </div>
 
-        <div>
-          <p class="info-label">Fecha Nac.</p>
-          <p class="info-valor">{{ jugador.fechaNacimiento | date:'dd/MM/yyyy' }}</p>
-        </div>
-        <div></div>
-        <div class="info-icono">
-          <span>⚖️</span>
-          <p class="info-valor">{{ jugador.peso ? jugador.peso + ' kg' : '—' }}</p>
+        <div class="info-item">
+          <span class="info-label text-verde">Posición Natural</span>
+          <span class="info-valor">{{ jugador.posicion || '—' }}</span>
         </div>
 
-        <div>
-          <p class="info-label">Nacionalidad</p>
-          <p class="info-valor">{{ jugador.nacionalidad || '—' }}</p>
+        <div class="info-item info-icono">
+          <span class="icono-grande">👕</span>
+          <div>
+            <span class="info-label">Dorsal</span>
+            <span class="info-valor">{{ jugador.dorsal || '—' }}</span>
+          </div>
         </div>
-        <div>
-          <p class="info-label">Pie Hábil</p>
-          <p class="info-valor">{{ jugador.pieDominante || '—' }}</p>
+
+        <div class="info-item">
+          <span class="info-label">Apodo</span>
+          <span class="info-valor">{{ jugador.apodo || '—' }}</span>
         </div>
+
+        <div class="info-item">
+          <span class="info-label text-verde">Posiciones Secundarias</span>
+          @if (jugador.posicionesSecundarias?.length > 0) {
+            @for (pos of jugador.posicionesSecundarias; track pos) {
+              <span class="info-valor">{{ pos }}</span>
+            }
+          } @else {
+            <span class="info-valor">—</span>
+          }
+        </div>
+
+        <div class="info-item info-icono">
+          <span class="icono-grande">📏</span>
+          <div>
+            <span class="info-label">Altura</span>
+            <span class="info-valor">{{ jugador.altura ? jugador.altura + ' cm' : '—' }}</span>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <span class="info-label">Fecha Nac.</span>
+          <span class="info-valor">{{ jugador.fechaNacimiento | date:'dd/MM/yyyy' }}</span>
+        </div>
+
+        <div class="info-item">
+          <span class="info-label">Nacionalidad</span>
+          <span class="info-valor">{{ jugador.nacionalidad || '—' }}</span>
+        </div>
+
+        <div class="info-item info-icono">
+          <span class="icono-grande">⚖️</span>
+          <div>
+            <span class="info-label">Peso</span>
+            <span class="info-valor">{{ jugador.peso ? jugador.peso + ' kg' : '—' }}</span>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <span class="info-label">Pie Hábil</span>
+          <span class="info-valor">{{ jugador.pieDominante || '—' }}</span>
+        </div>
+
       </div>
     </div>
 

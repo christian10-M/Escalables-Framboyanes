@@ -129,6 +129,45 @@
   background: rgba(255,255,255,0.15);
 }
 
+.nav-usuario {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.nav-nombre {
+  color: white;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.nav-logout {
+  background: white;
+  color: #8B0000;
+  border: none;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.nav-logout:hover {
+  background: #f0f0f0;
+}
+.nav-login {
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 6px 16px;
+  border: 2px solid white;
+  border-radius: 20px;
+  transition: all 0.2s;
+}
+.nav-login:hover {
+  background: white;
+  color: #8B0000;
+}
+
 @media (max-width: 768px) {
   .nav-menu { display: none; }
   .btn-login { display: none; }

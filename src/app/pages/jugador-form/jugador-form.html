@@ -1,0 +1,114 @@
+<div class="pagina-contenido">
+  <h2 class="form-titulo">
+    {{ esEdicion ? 'Editar Jugador' : 'Nuevo Jugador' }}
+  </h2>
+
+  <div class="form-card">
+
+    <!-- FOTO -->
+    <div class="campo-foto">
+      <div class="foto-preview">
+        @if (imagenPreview) {
+          <img [src]="imagenPreview" alt="foto jugador">
+        } @else {
+          <span class="foto-placeholder">👤</span>
+        }
+      </div>
+      <div class="foto-acciones">
+        <label class="btn-foto" for="inputFoto">📷 Elegir foto</label>
+        <input id="inputFoto" type="file" accept="image/*"
+               (change)="onFotoSeleccionada($event)" style="display:none">
+        <p class="foto-hint">JPG, PNG — se guarda como imagen</p>
+      </div>
+    </div>
+
+    <!-- NOMBRE Y APODO -->
+    <div class="fila-2">
+      <div class="campo">
+        <label>Nombre completo *</label>
+        <input [(ngModel)]="jugador.nombre" placeholder="Nombre del jugador">
+      </div>
+      <div class="campo">
+        <label>Apodo</label>
+        <input [(ngModel)]="jugador.apodo" placeholder="Apodo">
+      </div>
+    </div>
+
+    <!-- DORSAL Y POSICIÓN -->
+    <div class="fila-2">
+      <div class="campo">
+        <label>Dorsal</label>
+        <input type="number" [(ngModel)]="jugador.dorsal" placeholder="Número">
+      </div>
+      <div class="campo">
+        <label>Posición natural</label>
+        <select [(ngModel)]="jugador.posicion">
+          <option value="">Selecciona posición</option>
+          @for (pos of posiciones; track pos) {
+            <option [value]="pos">{{ pos }}</option>
+          }
+        </select>
+      </div>
+    </div>
+
+    <!-- POSICIONES SECUNDARIAS -->
+    <div class="campo">
+      <label>Posiciones secundarias</label>
+      <div class="chips-grid">
+        @for (pos of posiciones; track pos) {
+          <button type="button"
+            class="chip"
+            [class.chip-activo]="tienePosSecundaria(pos)"
+            (click)="togglePosSecundaria(pos)">
+            {{ pos }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <!-- FECHA Y NACIONALIDAD -->
+    <div class="fila-2">
+      <div class="campo">
+        <label>Fecha de nacimiento</label>
+        <input type="date" [(ngModel)]="jugador.fechaNacimiento">
+      </div>
+      <div class="campo">
+        <label>Nacionalidad</label>
+        <input [(ngModel)]="jugador.nacionalidad" placeholder="México">
+      </div>
+    </div>
+
+    <!-- PIE, ALTURA, PESO -->
+    <div class="fila-3">
+      <div class="campo">
+        <label>Pie dominante</label>
+        <select [(ngModel)]="jugador.pieDominante">
+          <option value="">Selecciona</option>
+          <option value="Derecho">Derecho</option>
+          <option value="Izquierdo">Izquierdo</option>
+          <option value="Ambidiestro">Ambidiestro</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label>Altura (cm)</label>
+        <input type="number" [(ngModel)]="jugador.altura" placeholder="175">
+      </div>
+      <div class="campo">
+        <label>Peso (kg)</label>
+        <input type="number" [(ngModel)]="jugador.peso" placeholder="70">
+      </div>
+    </div>
+
+    @if (error) {
+      <p class="error-msg">{{ error }}</p>
+    }
+
+    <div class="form-botones">
+      <button class="btn-cancelar" (click)="cancelar()">Cancelar</button>
+      <button class="btn-guardar" (click)="guardar()" [disabled]="guardando">
+        {{ guardando ? 'Guardando...' : (esEdicion ? 'Actualizar' : 'Crear jugador') }}
+      </button>
+    </div>
+
+  </div>
+</div>
