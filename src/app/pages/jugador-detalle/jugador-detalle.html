@@ -1,112 +1,112 @@
-@if (cargando) {
+
+
+@if (jugadoresService.cargando()) {
   <div class="cargando">Cargando jugador...</div>
 }
 
-@if (!cargando && jugador) {
+@if (!jugadoresService.cargando() && jugadoresService.jugadorActual()) {
   <div class="pagina-contenido">
-
-    <!-- CABECERA: foto + nombre -->
+    <div class="volver-wrapper">
+  <app-boton-volver
+    [texto]="'Jugadores'"
+    [link]="['/jugadores']">
+  </app-boton-volver>
+</div>
     <div class="jugador-cabecera">
       <div class="jugador-avatar">
-        <img [src]="jugador.imagen || 'assets/escudo.png'" alt="foto jugador">
+        <img [src]="jugadoresService.jugadorActual().imagen || 'assets/escudo.png'" alt="foto">
       </div>
       <div class="jugador-titulo">
-        <h1 class="jugador-nombre">{{ jugador.nombre }}</h1>
+        <h1 class="jugador-nombre">{{ jugadoresService.jugadorActual().nombre }}</h1>
         <div class="jugador-badges">
-          @if (jugador.posicion) {
-            <span class="badge-pos">{{ jugador.posicion.substring(0,3).toUpperCase() }}</span>
+          @if (jugadoresService.jugadorActual().posicion) {
+            <span class="badge-pos">
+              {{ jugadoresService.jugadorActual().posicion.substring(0,3).toUpperCase() }}
+            </span>
           }
-          @if (jugador.dorsal) {
-            <span class="dorsal">#{{ jugador.dorsal }}</span>
+          @if (jugadoresService.jugadorActual().dorsal) {
+            <span class="dorsal">#{{ jugadoresService.jugadorActual().dorsal }}</span>
           }
-          @if (jugador.apodo) {
-            <span class="apodo">"{{ jugador.apodo }}"</span>
+          @if (jugadoresService.jugadorActual().apodo) {
+            <span class="apodo">"{{ jugadoresService.jugadorActual().apodo }}"</span>
           }
         </div>
-
-        <!-- Botones admin -->
         <app-admin-acciones
-          [rutaEditar]="'/jugadores/' + jugador._id + '/editar'"
+          [rutaEditar]="'/jugadores/' + jugadoresService.jugadorActual()._id + '/editar'"
           (eliminar)="eliminar()">
         </app-admin-acciones>
       </div>
     </div>
 
-    <!-- CARD INFO PERSONAL -->
     <div class="card-info">
       <div class="info-grid">
-
         <div class="info-item">
           <span class="info-label">Nombre Completo</span>
-          <span class="info-valor">{{ jugador.nombre }}</span>
+          <span class="info-valor">{{ jugadoresService.jugadorActual().nombre }}</span>
         </div>
-
         <div class="info-item">
           <span class="info-label text-verde">Posición Natural</span>
-          <span class="info-valor">{{ jugador.posicion || '—' }}</span>
+          <span class="info-valor">{{ jugadoresService.jugadorActual().posicion || '—' }}</span>
         </div>
-
         <div class="info-item info-icono">
           <span class="icono-grande">👕</span>
           <div>
             <span class="info-label">Dorsal</span>
-            <span class="info-valor">{{ jugador.dorsal || '—' }}</span>
+            <span class="info-valor">{{ jugadoresService.jugadorActual().dorsal || '—' }}</span>
           </div>
         </div>
-
         <div class="info-item">
           <span class="info-label">Apodo</span>
-          <span class="info-valor">{{ jugador.apodo || '—' }}</span>
+          <span class="info-valor">{{ jugadoresService.jugadorActual().apodo || '—' }}</span>
         </div>
-
         <div class="info-item">
           <span class="info-label text-verde">Posiciones Secundarias</span>
-          @if (jugador.posicionesSecundarias?.length > 0) {
-            @for (pos of jugador.posicionesSecundarias; track pos) {
+          @if (jugadoresService.jugadorActual().posicionesSecundarias?.length > 0) {
+            @for (pos of jugadoresService.jugadorActual().posicionesSecundarias; track pos) {
               <span class="info-valor">{{ pos }}</span>
             }
           } @else {
             <span class="info-valor">—</span>
           }
         </div>
-
         <div class="info-item info-icono">
           <span class="icono-grande">📏</span>
           <div>
             <span class="info-label">Altura</span>
-            <span class="info-valor">{{ jugador.altura ? jugador.altura + ' cm' : '—' }}</span>
+            <span class="info-valor">
+              {{ jugadoresService.jugadorActual().altura ? jugadoresService.jugadorActual().altura + ' cm' : '—' }}
+            </span>
           </div>
         </div>
-
         <div class="info-item">
           <span class="info-label">Fecha Nac.</span>
-          <span class="info-valor">{{ jugador.fechaNacimiento | date:'dd/MM/yyyy' }}</span>
+          <span class="info-valor">
+            {{ jugadoresService.jugadorActual().fechaNacimiento | date:'dd/MM/yyyy' }}
+          </span>
         </div>
-
         <div class="info-item">
           <span class="info-label">Nacionalidad</span>
-          <span class="info-valor">{{ jugador.nacionalidad || '—' }}</span>
+          <span class="info-valor">{{ jugadoresService.jugadorActual().nacionalidad || '—' }}</span>
         </div>
-
         <div class="info-item info-icono">
           <span class="icono-grande">⚖️</span>
           <div>
             <span class="info-label">Peso</span>
-            <span class="info-valor">{{ jugador.peso ? jugador.peso + ' kg' : '—' }}</span>
+            <span class="info-valor">
+              {{ jugadoresService.jugadorActual().peso ? jugadoresService.jugadorActual().peso + ' kg' : '—' }}
+            </span>
           </div>
         </div>
-
         <div class="info-item">
           <span class="info-label">Pie Hábil</span>
-          <span class="info-valor">{{ jugador.pieDominante || '—' }}</span>
+          <span class="info-valor">{{ jugadoresService.jugadorActual().pieDominante || '—' }}</span>
         </div>
-
       </div>
     </div>
 
   </div>
 }
 
-@if (!cargando && !jugador) {
+@if (!jugadoresService.cargando() && !jugadoresService.jugadorActual()) {
   <div class="cargando">Jugador no encontrado.</div>
 }

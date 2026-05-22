@@ -1,0 +1,50 @@
+.pagina-contenido {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px 24px 60px;
+}
+.btn-regresar {
+  display: inline-block;
+  margin-bottom: 24px;
+  background: #8B0000;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: 0.2s;
+}
+.btn-regresar:hover { background: #a50000; }
+.page-titulo {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #8B0000;
+  margin-bottom: 24px;
+}
+.texto-contenido p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #333;
+  margin-bottom: 16px;
+}
+.contacto-grid {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+.contacto-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 24px;
+  background: #8B0000;
+  color: white;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1rem;
+  transition: background 0.2s;
+}
+.contacto-item:hover { background: #a50000; }
+.contacto-item i { font-size: 1.4rem; }

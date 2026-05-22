@@ -1,35 +1,43 @@
 import { Component, OnInit } from '@angular/core';
-import { ApiService } from '../../services/api.service';
+import { RouterLink } from '@angular/router';
+import { PartidosService } from '../../services/partidos.service';
+import { AuthService } from '../../services/auth.service';
 import { CardRect } from '../../components/card-rect/card-rect';
 import { SeccionHeader } from '../../components/seccion-header/seccion-header';
 import { BarraBusqueda } from '../../components/barra-busqueda/barra-busqueda';
+import { BtnNuevo } from '../../components/btn-nuevo/btn-nuevo';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-partidos',
   standalone: true,
-  imports: [CardRect, SeccionHeader, BarraBusqueda],
+  imports: [RouterLink, CardRect, SeccionHeader, BarraBusqueda, BtnNuevo, DatePipe],
   templateUrl: './partidos.html',
   styleUrl: './partidos.css'
 })
 export class Partidos implements OnInit {
 
   proximos: any[] = [];
-  ultimos: any[] = [];
+  ultimos:  any[] = [];
   proximosFiltrados: any[] = [];
-  ultimosFiltrados: any[] = [];
+  ultimosFiltrados:  any[] = [];
 
-  constructor(private api: ApiService) {}
+  constructor(
+    public partidosService: PartidosService,
+    public auth: AuthService
+  ) {}
 
   ngOnInit() {
-    this.api.getPartidos().subscribe({
-      next: (data) => {
-        this.proximos = data.filter((p: any) => !p.jugado);
-        this.ultimos  = data.filter((p: any) =>  p.jugado);
-        this.proximosFiltrados = [...this.proximos];
-        this.ultimosFiltrados  = [...this.ultimos];
-      },
-      error: (e) => console.error(e)
-    });
+    this.partidosService.cargarTodos();
+    this.actualizarListas();
+  }
+
+  actualizarListas() {
+    const todos = this.partidosService.partidos();
+    this.proximos = todos.filter(p => !p.jugado);
+    this.ultimos  = todos.filter(p =>  p.jugado);
+    this.proximosFiltrados = [...this.proximos];
+    this.ultimosFiltrados  = [...this.ultimos];
   }
 
   filtrar(texto: string) {

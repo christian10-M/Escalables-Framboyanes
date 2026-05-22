@@ -1,29 +1,25 @@
 import { Component, OnInit } from '@angular/core';
-import { ApiService } from '../../services/api.service';
+import { CompetenciasService } from '../../services/competencias.service';
+import { AuthService } from '../../services/auth.service';
 import { CardCirculo } from '../../components/card-circulo/card-circulo';
 import { SeccionHeader } from '../../components/seccion-header/seccion-header';
+import { BtnNuevo } from '../../components/btn-nuevo/btn-nuevo';
 
 @Component({
   selector: 'app-competencias',
   standalone: true,
-  imports: [CardCirculo, SeccionHeader],
+  imports: [CardCirculo, SeccionHeader, BtnNuevo],
   templateUrl: './competencias.html',
   styleUrl: './competencias.css'
 })
 export class Competencias implements OnInit {
 
-  activas: any[] = [];
-  pasadas: any[] = [];
-
-  constructor(private api: ApiService) {}
+  constructor(
+    public competenciasService: CompetenciasService,
+    public auth: AuthService
+  ) {}
 
   ngOnInit() {
-    this.api.getCompetencias().subscribe({
-      next: (data) => {
-        this.activas = data.filter((c: any) => c.activa);
-        this.pasadas = data.filter((c: any) => !c.activa);
-      },
-      error: (e) => console.error(e)
-    });
+    this.competenciasService.cargarTodos();
   }
 }

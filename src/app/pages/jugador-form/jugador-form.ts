@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { ApiService } from '../../services/api.service';
+import { JugadoresService } from '../../services/jugadores.service';
 
 @Component({
   selector: 'app-jugador-form',
@@ -33,7 +33,7 @@ export class JugadorForm implements OnInit {
 
   constructor(
     private route: ActivatedRoute,
-    private api: ApiService,
+    private jugadoresService: JugadoresService,
     private router: Router
   ) {}
 
@@ -42,20 +42,25 @@ export class JugadorForm implements OnInit {
     this.esEdicion = !!this.id && this.id !== 'nuevo';
 
     if (this.esEdicion) {
-      this.api.getJugador(this.id).subscribe(data => {
-        this.jugador = {
-          ...data,
-          posicionesSecundarias: data.posicionesSecundarias || [],
-          fechaNacimiento: data.fechaNacimiento
-            ? new Date(data.fechaNacimiento).toISOString().split('T')[0]
-            : ''
-        };
-        this.imagenPreview = data.imagen || '';
-      });
+      this.jugadoresService.cargarUno(this.id);
+      // Esperar a que cargue la signal
+      const interval = setInterval(() => {
+        const j = this.jugadoresService.jugadorActual();
+        if (j) {
+          this.jugador = {
+            ...j,
+            posicionesSecundarias: j.posicionesSecundarias || [],
+            fechaNacimiento: j.fechaNacimiento
+              ? new Date(j.fechaNacimiento).toISOString().split('T')[0]
+              : ''
+          };
+          this.imagenPreview = j.imagen || '';
+          clearInterval(interval);
+        }
+      }, 100);
     }
   }
 
-  // Posiciones secundarias
   togglePosSecundaria(pos: string) {
     const idx = this.jugador.posicionesSecundarias.indexOf(pos);
     if (idx === -1) {
@@ -69,16 +74,13 @@ export class JugadorForm implements OnInit {
     return this.jugador.posicionesSecundarias.includes(pos);
   }
 
-  // Subida de foto desde la computadora
   onFotoSeleccionada(event: any) {
     const file: File = event.target.files[0];
     if (!file) return;
-
-    // Convertir a base64 para preview y envío
     const reader = new FileReader();
     reader.onload = (e: any) => {
       this.imagenPreview = e.target.result;
-      this.jugador.imagen = e.target.result; // guardamos el base64
+      this.jugador.imagen = e.target.result;
     };
     reader.readAsDataURL(file);
   }
@@ -88,15 +90,17 @@ export class JugadorForm implements OnInit {
     this.error = '';
 
     const peticion = this.esEdicion
-      ? this.api.actualizarJugador(this.id, this.jugador)
-      : this.api.crearJugador(this.jugador);
+      ? this.jugadoresService.actualizar(this.id, this.jugador)
+      : this.jugadoresService.crear(this.jugador);
 
     peticion.subscribe({
-      next: (res) => {
+      next: (res: any) => {
+        // Recargar la lista con la signal
+        this.jugadoresService.cargarTodos();
         this.router.navigate(['/jugadores', res._id || this.id]);
       },
       error: () => {
-        this.error = 'Error al guardar. Revisa los datos.';
+        this.error = 'Error al guardar. ¿Estás logueado como admin?';
         this.guardando = false;
       }
     });

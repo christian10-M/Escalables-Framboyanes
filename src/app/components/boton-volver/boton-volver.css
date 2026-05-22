@@ -1,0 +1,22 @@
+.btn-regresar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  background: #8B0000;
+  color: white;
+
+  padding: 10px 16px;
+  border-radius: 10px;
+
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.btn-regresar:hover {
+  background: #a50000;
+  transform: translateY(-1px);
+}

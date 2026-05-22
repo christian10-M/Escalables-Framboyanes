@@ -1,39 +1,37 @@
 import { Component, OnInit } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { CommonModule } from '@angular/common';
-import { ApiService } from '../../services/api.service';
-import { CardCirculo } from '../../components/card-circulo/card-circulo';
+import { JugadoresService } from '../../services/jugadores.service';
+import { AuthService } from '../../services/auth.service';
 import { SeccionHeader } from '../../components/seccion-header/seccion-header';
 import { BarraBusqueda } from '../../components/barra-busqueda/barra-busqueda';
-import { AuthService } from '../../services/auth.service';
+import { CardCirculo } from '../../components/card-circulo/card-circulo';
+import { BtnNuevo } from '../../components/btn-nuevo/btn-nuevo';
+
 
 @Component({
   selector: 'app-jugadores',
   standalone: true,
-  imports: [CommonModule, RouterLink, CardCirculo, SeccionHeader, BarraBusqueda],
+  imports: [SeccionHeader, BarraBusqueda, CardCirculo, BtnNuevo],
   templateUrl: './jugadores.html',
   styleUrl: './jugadores.css'
 })
 export class Jugadores implements OnInit {
 
-  todos: any[] = [];
   filtrados: any[] = [];
 
-  constructor(private api: ApiService, public auth: AuthService) {}
+  constructor(
+    public jugadoresService: JugadoresService,
+    public auth: AuthService
+  ) {}
 
   ngOnInit() {
-    this.api.getJugadores().subscribe({
-      next: (data) => {
-        this.todos = data;
-        this.filtrados = data;
-      },
-      error: (e) => console.error(e)
-    });
+    this.jugadoresService.cargarTodos();
+    // Cuando la signal cambie, actualizar filtrados
+    this.filtrados = this.jugadoresService.jugadores();
   }
 
   filtrar(texto: string) {
     const t = texto.toLowerCase();
-    this.filtrados = this.todos.filter(j =>
+    this.filtrados = this.jugadoresService.jugadores().filter(j =>
       j.nombre.toLowerCase().includes(t)
     );
   }

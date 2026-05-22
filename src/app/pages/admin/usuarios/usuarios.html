@@ -1,0 +1,38 @@
+<div class="pagina-contenido">
+  <h2 class="page-titulo">Gestión de Usuarios</h2>
+
+  @if (cargando()) {
+    <p class="cargando-texto">Cargando usuarios...</p>
+  }
+
+  <div class="tabla-wrap">
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Email</th>
+          <th>Rol</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (u of usuarios(); track u._id) {
+          <tr>
+            <td>{{ u.nombre }}</td>
+            <td>{{ u.email }}</td>
+            <td>
+              <select [value]="u.rol" (change)="cambiarRol(u._id, $any($event.target).value)">
+                @for (r of roles; track r) {
+                  <option [value]="r" [selected]="u.rol === r">{{ r }}</option>
+                }
+              </select>
+            </td>
+            <td>
+              <button class="btn-eliminar" (click)="eliminar(u._id)">🗑️ Eliminar</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

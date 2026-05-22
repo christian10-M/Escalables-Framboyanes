@@ -1,0 +1,35 @@
+@if (noticiasService.cargando()) {
+  <div class="cargando">Cargando noticia...</div>
+}
+
+@if (!noticiasService.cargando() && noticiasService.noticiaActual()) {
+  <div class="pagina-contenido">
+
+    <a routerLink="/noticias" class="btn-regresar">← Volver a noticias</a>
+
+    @if (noticiasService.noticiaActual().imagen) {
+      <img [src]="noticiasService.noticiaActual().imagen"
+           alt="imagen" class="noticia-img">
+    }
+
+    <span class="categoria">{{ noticiasService.noticiaActual().categoria }}</span>
+    <h1 class="noticia-titulo">{{ noticiasService.noticiaActual().titulo }}</h1>
+    <p class="noticia-fecha">
+      {{ noticiasService.noticiaActual().createdAt | date:'dd MMMM yyyy' }}
+    </p>
+
+    <app-admin-acciones
+      [rutaEditar]="'/noticias/' + noticiasService.noticiaActual()._id + '/editar'"
+      (eliminar)="eliminar()">
+    </app-admin-acciones>
+
+    <div class="noticia-cuerpo">
+      {{ noticiasService.noticiaActual().contenido }}
+    </div>
+
+  </div>
+}
+
+@if (!noticiasService.cargando() && !noticiasService.noticiaActual()) {
+  <div class="cargando">Noticia no encontrada.</div>
+}

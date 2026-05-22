@@ -1,0 +1,40 @@
+@if (competenciasService.cargando()) {
+  <div class="cargando">Cargando competencia...</div>
+}
+
+@if (!competenciasService.cargando() && competenciasService.competenciaActual()) {
+  <div class="pagina-contenido">
+
+    <a routerLink="/competencias" class="btn-regresar">← Volver a competencias</a>
+
+    <div class="comp-header">
+      <div class="comp-avatar">
+        <img [src]="competenciasService.competenciaActual().imagen || 'assets/escudo.png'"
+             alt="competencia">
+      </div>
+      <div>
+        <h1 class="comp-nombre">{{ competenciasService.competenciaActual().nombre }}</h1>
+        <span class="comp-tipo">{{ competenciasService.competenciaActual().tipo }}</span>
+        <span class="comp-temporada">
+          Temporada {{ competenciasService.competenciaActual().temporada }}
+        </span>
+      </div>
+    </div>
+
+    <app-admin-acciones
+      [rutaEditar]="'/competencias/' + competenciasService.competenciaActual()._id + '/editar'"
+      (eliminar)="eliminar()">
+    </app-admin-acciones>
+
+    @if (competenciasService.competenciaActual().descripcion) {
+      <div class="card-roja">
+        <p>{{ competenciasService.competenciaActual().descripcion }}</p>
+      </div>
+    }
+
+  </div>
+}
+
+@if (!competenciasService.cargando() && !competenciasService.competenciaActual()) {
+  <div class="cargando">Competencia no encontrada.</div>
+}

@@ -1,0 +1,98 @@
+.login-page {
+  min-height: 100vh;
+  background: #8B0000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.login-card {
+  background: white;
+  border-radius: 16px;
+  padding: 40px 36px;
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+}
+.login-escudo {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+.login-titulo {
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: #8B0000;
+  margin: 0;
+  letter-spacing: 3px;
+}
+.login-sub {
+  color: #666;
+  font-size: 0.9rem;
+  margin: 0;
+}
+.campo {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.campo label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #333;
+}
+.campo input {
+  padding: 12px 14px;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  transition: border 0.2s;
+}
+.campo input:focus {
+  border-color: #8B0000;
+}
+.error-msg {
+  color: #c0392b;
+  font-size: 0.88rem;
+  margin: 0;
+  text-align: center;
+}
+.btn-entrar {
+  width: 100%;
+  padding: 14px;
+  background: #8B0000;
+  color: white;
+  font-size: 1rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 4px;
+}
+.btn-entrar:hover:not(:disabled) { background: #a91010; }
+.btn-entrar:disabled { opacity: 0.6; cursor: not-allowed; }
+.link-volver {
+  color: #8B0000;
+  font-size: 0.88rem;
+  text-decoration: none;
+}
+.link-volver:hover { text-decoration: underline; }
+
+.link-registro {
+  font-size: 0.88rem;
+  color: #666;
+  text-align: center;
+}
+.link-registro a {
+  color: #8B0000;
+  font-weight: 700;
+  text-decoration: none;
+}
+.link-registro a:hover { text-decoration: underline; }

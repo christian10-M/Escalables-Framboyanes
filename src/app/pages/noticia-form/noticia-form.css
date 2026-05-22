@@ -1,0 +1,87 @@
+.pagina-contenido {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 40px 24px 60px;
+}
+.form-titulo {
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: #8B0000;
+  margin-bottom: 24px;
+}
+.form-card {
+  background: white;
+  border: 2px solid #8B0000;
+  border-radius: 12px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.campo label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #333;
+}
+.campo input, .campo select, .campo textarea {
+  padding: 11px 14px;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  font-size: 0.97rem;
+  outline: none;
+  font-family: inherit;
+  transition: border 0.2s;
+}
+.campo input:focus, .campo select:focus, .campo textarea:focus {
+  border-color: #8B0000;
+}
+.campo textarea { resize: vertical; }
+.fila-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.campo-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.campo-check input { width: auto; }
+.campo-check label { font-weight: 600; margin: 0; }
+.error-msg {
+  color: #c0392b;
+  font-size: 0.88rem;
+  text-align: center;
+}
+.form-botones {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+.btn-guardar {
+  padding: 12px 28px;
+  background: #8B0000;
+  color: white;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-guardar:hover:not(:disabled) { background: #a91010; }
+.btn-guardar:disabled { opacity: 0.6; }
+.btn-cancelar {
+  padding: 12px 28px;
+  background: #eee;
+  color: #333;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.btn-cancelar:hover { background: #ddd; }

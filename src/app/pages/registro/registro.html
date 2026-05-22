@@ -1,0 +1,43 @@
+<div class="login-page">
+  <div class="login-card">
+
+    <img src="assets/escudo.png" alt="Framboyanes FC" class="login-escudo">
+    <h2 class="login-titulo">FRAMBOYANES FC</h2>
+    <p class="login-sub">Crea tu cuenta</p>
+
+    <div class="campo">
+      <label>Nombre</label>
+      <input type="text" [(ngModel)]="nombre" placeholder="Tu nombre">
+    </div>
+
+    <div class="campo">
+      <label>Correo electrónico</label>
+      <input type="email" [(ngModel)]="email" placeholder="correo@ejemplo.com">
+    </div>
+
+    <div class="campo">
+      <label>Contraseña</label>
+      <input type="password" [(ngModel)]="password" placeholder="••••••••">
+    </div>
+
+    <div class="campo">
+      <label>Confirmar contraseña</label>
+      <input type="password" [(ngModel)]="confirmar" placeholder="••••••••">
+    </div>
+
+    @if (error) {
+      <p class="error-msg">{{ error }}</p>
+    }
+
+    <button class="btn-entrar" (click)="registrarse()" [disabled]="cargando">
+      {{ cargando ? 'Registrando...' : 'Crear cuenta' }}
+    </button>
+
+    <p class="link-registro">
+      ¿Ya tienes cuenta?
+      <a routerLink="/login">Inicia sesión</a>
+    </p>
+
+    <a routerLink="/" class="link-volver">← Volver al inicio</a>
+  </div>
+</div>

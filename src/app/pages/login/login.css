@@ -84,3 +84,15 @@
   text-decoration: none;
 }
 .link-volver:hover { text-decoration: underline; }
+
+.link-registro {
+  font-size: 0.88rem;
+  color: #666;
+  text-align: center;
+}
+.link-registro a {
+  color: #8B0000;
+  font-weight: 700;
+  text-decoration: none;
+}
+.link-registro a:hover { text-decoration: underline; }

@@ -104,6 +104,10 @@
   font-size: 1.1rem;
 }
 
+.volver-wrapper {
+  margin-bottom: 24px;
+}
+
 @media (max-width: 768px) {
   .jugador-cabecera { flex-direction: column; align-items: center; text-align: center; }
   .jugador-badges { justify-content: center; }

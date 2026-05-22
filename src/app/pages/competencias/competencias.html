@@ -1,25 +1,23 @@
 <div class="pagina-contenido">
+  <app-seccion-header titulo="Competencias"></app-seccion-header>
 
-  <app-seccion-header titulo="Competencias" subtitulo="Activas"></app-seccion-header>
+  <app-btn-nuevo ruta="/competencias/nuevo" texto="Nueva Competencia"></app-btn-nuevo>
+
+
+  @if (competenciasService.cargando()) {
+    <p class="cargando-texto">Cargando competencias...</p>
+  }
+
   <div class="cards-grid">
-    @for (c of activas; track c.id) {
+    @for (c of competenciasService.competencias(); track c._id) {
       <app-card-circulo
         [nombre]="c.nombre"
         [imagen]="c.imagen"
-        [link]="'/competencias/' + c.id">
+        [link]="'/competencias/' + c._id">
       </app-card-circulo>
     }
-  </div>
-
-  <app-seccion-header titulo="" subtitulo="Historial"></app-seccion-header>
-  <div class="cards-grid">
-    @for (c of pasadas; track c.id) {
-      <app-card-circulo
-        [nombre]="c.nombre"
-        [imagen]="c.imagen"
-        [link]="'/competencias/' + c.id">
-      </app-card-circulo>
+    @if (!competenciasService.cargando() && competenciasService.competencias().length === 0) {
+      <p class="sin-resultados">No hay competencias registradas.</p>
     }
   </div>
-
 </div>

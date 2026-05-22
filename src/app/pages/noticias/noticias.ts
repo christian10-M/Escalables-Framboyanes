@@ -1,36 +1,36 @@
 import { Component, OnInit } from '@angular/core';
-import { ApiService } from '../../services/api.service';
+import { RouterLink } from '@angular/router';
+import { NoticiasService } from '../../services/noticias.service';
+import { AuthService } from '../../services/auth.service';
 import { CardRect } from '../../components/card-rect/card-rect';
 import { SeccionHeader } from '../../components/seccion-header/seccion-header';
 import { BarraBusqueda } from '../../components/barra-busqueda/barra-busqueda';
+import { BtnNuevo } from '../../components/btn-nuevo/btn-nuevo';
 
 @Component({
   selector: 'app-noticias',
   standalone: true,
-  imports: [CardRect, SeccionHeader, BarraBusqueda],
+  imports: [RouterLink, CardRect, SeccionHeader, BarraBusqueda, BtnNuevo],
   templateUrl: './noticias.html',
   styleUrl: './noticias.css'
 })
 export class Noticias implements OnInit {
 
-  todas: any[] = [];
   filtradas: any[] = [];
 
-  constructor(private api: ApiService) {}
+  constructor(
+    public noticiasService: NoticiasService,
+    public auth: AuthService
+  ) {}
 
   ngOnInit() {
-    this.api.getNoticias().subscribe({
-      next: (data) => {
-        this.todas = data;
-        this.filtradas = data;
-      },
-      error: (e) => console.error(e)
-    });
+    this.noticiasService.cargarTodos();
+    this.filtradas = this.noticiasService.noticias();
   }
 
   filtrar(texto: string) {
     const t = texto.toLowerCase();
-    this.filtradas = this.todas.filter(n =>
+    this.filtradas = this.noticiasService.noticias().filter(n =>
       n.titulo.toLowerCase().includes(t)
     );
   }

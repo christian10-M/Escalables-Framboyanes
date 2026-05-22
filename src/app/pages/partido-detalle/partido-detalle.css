@@ -1,0 +1,73 @@
+.pagina-contenido {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 24px 60px;
+}
+.btn-regresar {
+  display: inline-block;
+  margin-bottom: 24px;
+  background: #8B0000;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: 0.2s;
+}
+.btn-regresar:hover { background: #a50000; }
+.partido-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  padding: 32px 0;
+  background: #111;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  color: white;
+}
+.equipo { text-align: center; }
+.equipo-avatar {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: #ccc;
+  margin: 0 auto 8px;
+  overflow: hidden;
+}
+.equipo-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.equipo-avatar.gris { background: #666; }
+.equipo-nombre { font-weight: 900; font-size: 0.9rem; letter-spacing: 2px; margin: 0; }
+.marcador-box { text-align: center; }
+.marcador { font-size: 3rem; font-weight: 900; }
+.vs { font-size: 2rem; font-weight: 900; display: block; }
+.partido-fecha { font-size: 0.85rem; opacity: 0.8; }
+.card-roja {
+  background: white;
+  border: 2px solid #8B0000;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+.card-titulo { color: #8B0000; font-weight: 800; margin: 0 0 16px; }
+.info-fila {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+.info-label { color: #888; font-size: 0.88rem; }
+.info-valor { font-weight: 600; }
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.stat-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+.stat-label { color: #555; font-size: 0.9rem; }
+.stat-valor { font-weight: 700; color: #8B0000; }
+.cargando { text-align: center; padding: 80px; color: #888; }

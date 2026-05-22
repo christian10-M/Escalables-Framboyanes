@@ -1,4 +1,5 @@
-import { Injectable } from '@angular/core';
+import { Injectable, PLATFORM_ID, Inject } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
@@ -7,17 +8,24 @@ export class ApiService {
 
   private base = 'http://localhost:3000/api';
 
-  constructor(private http: HttpClient) {}
+  constructor(
+    private http: HttpClient,
+    @Inject(PLATFORM_ID) private platformId: Object
+  ) {}
 
-  // ── Helpers ──────────────────────────────────────────
+  private getToken(): string | null {
+    if (!isPlatformBrowser(this.platformId)) return null;
+    return localStorage.getItem('token');
+  }
+
   private headers() {
-    const token = localStorage.getItem('token');
+    const token = this.getToken();
     return token
       ? { headers: new HttpHeaders({ Authorization: `Bearer ${token}` }) }
       : {};
   }
 
-  // ── Auth ─────────────────────────────────────────────
+  // Auth
   login(data: any): Observable<any> {
     return this.http.post(`${this.base}/auth/login`, data);
   }
@@ -25,7 +33,7 @@ export class ApiService {
     return this.http.post(`${this.base}/auth/registro`, data);
   }
 
-  // ── Jugadores ─────────────────────────────────────────
+  // Jugadores
   getJugadores(): Observable<any[]> {
     return this.http.get<any[]>(`${this.base}/jugadores`);
   }
@@ -42,7 +50,7 @@ export class ApiService {
     return this.http.delete(`${this.base}/jugadores/${id}`, this.headers());
   }
 
-  // ── Competencias ──────────────────────────────────────
+  // Competencias
   getCompetencias(): Observable<any[]> {
     return this.http.get<any[]>(`${this.base}/competencias`);
   }
@@ -59,7 +67,7 @@ export class ApiService {
     return this.http.delete(`${this.base}/competencias/${id}`, this.headers());
   }
 
-  // ── Partidos ──────────────────────────────────────────
+  // Partidos
   getPartidos(): Observable<any[]> {
     return this.http.get<any[]>(`${this.base}/partidos`);
   }
@@ -76,7 +84,7 @@ export class ApiService {
     return this.http.delete(`${this.base}/partidos/${id}`, this.headers());
   }
 
-  // ── Noticias ──────────────────────────────────────────
+  // Noticias
   getNoticias(): Observable<any[]> {
     return this.http.get<any[]>(`${this.base}/noticias`);
   }

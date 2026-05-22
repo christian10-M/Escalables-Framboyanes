@@ -1,0 +1,5 @@
+@if (auth.esAdmin()) {
+  <div class="btn-nuevo-wrap">
+    <a [routerLink]="ruta" class="btn-nuevo">+ {{ texto }}</a>
+  </div>
+}

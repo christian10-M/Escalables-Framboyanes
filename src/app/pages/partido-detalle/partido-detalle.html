@@ -1,0 +1,121 @@
+@if (partidosService.cargando()) {
+  <div class="cargando">Cargando partido...</div>
+}
+
+@if (!partidosService.cargando() && partidosService.partidoActual()) {
+  <div class="pagina-contenido">
+
+    <a routerLink="/partidos" class="btn-regresar">← Volver a partidos</a>
+
+    <!-- EQUIPOS -->
+    <div class="partido-header">
+      <div class="equipo">
+        <div class="equipo-avatar">
+          <img src="assets/escudo.png" alt="Framboyanes">
+        </div>
+        <p class="equipo-nombre">FRAMBOYANES</p>
+      </div>
+
+      <div class="marcador-box">
+        @if (partidosService.partidoActual().jugado) {
+          <span class="marcador">
+            {{ partidosService.partidoActual().golesLocal }}
+            -
+            {{ partidosService.partidoActual().golesVisitante }}
+          </span>
+        } @else {
+          <span class="vs">VS</span>
+          <span class="partido-fecha">
+            {{ partidosService.partidoActual().fecha | date:'dd MMM yyyy' }}
+          </span>
+        }
+      </div>
+
+      <div class="equipo">
+        <div class="equipo-avatar gris"></div>
+        <p class="equipo-nombre">{{ partidosService.partidoActual().rival | uppercase }}</p>
+      </div>
+    </div>
+
+    <app-admin-acciones
+      [rutaEditar]="'/partidos/' + partidosService.partidoActual()._id + '/editar'"
+      (eliminar)="eliminar()">
+    </app-admin-acciones>
+
+    <!-- INFO -->
+    <div class="card-roja">
+      <div class="info-fila">
+        <span class="info-label">Competencia</span>
+        <span class="info-valor">
+          {{ partidosService.partidoActual().competencia?.nombre || '—' }}
+        </span>
+      </div>
+      <div class="info-fila">
+        <span class="info-label">Fecha</span>
+        <span class="info-valor">
+          {{ partidosService.partidoActual().fecha | date:'dd/MM/yyyy HH:mm' }}
+        </span>
+      </div>
+      <div class="info-fila">
+        <span class="info-label">Lugar</span>
+        <span class="info-valor">{{ partidosService.partidoActual().lugar || '—' }}</span>
+      </div>
+      <div class="info-fila">
+        <span class="info-label">Condición</span>
+        <span class="info-valor">
+          {{ partidosService.partidoActual().esLocal ? 'Local' : 'Visitante' }}
+        </span>
+      </div>
+    </div>
+
+    <!-- ESTADÍSTICAS -->
+    @if (partidosService.partidoActual().jugado && partidosService.partidoActual().estadisticas) {
+      <div class="card-roja">
+        <h3 class="card-titulo">Estadísticas</h3>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span class="stat-label">Remates</span>
+            <span class="stat-valor">
+              {{ partidosService.partidoActual().estadisticas.remates ?? '—' }}
+            </span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Remates al arco</span>
+            <span class="stat-valor">
+              {{ partidosService.partidoActual().estadisticas.rematesAlArco ?? '—' }}
+            </span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Faltas</span>
+            <span class="stat-valor">
+              {{ partidosService.partidoActual().estadisticas.faltas ?? '—' }}
+            </span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Tarjetas amarillas</span>
+            <span class="stat-valor">
+              {{ partidosService.partidoActual().estadisticas.tarjetasAmarillas ?? '—' }}
+            </span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Tarjetas rojas</span>
+            <span class="stat-valor">
+              {{ partidosService.partidoActual().estadisticas.tarjetasRojas ?? '—' }}
+            </span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Tiros de esquina</span>
+            <span class="stat-valor">
+              {{ partidosService.partidoActual().estadisticas.tirosDeEsquina ?? '—' }}
+            </span>
+          </div>
+        </div>
+      </div>
+    }
+
+  </div>
+}
+
+@if (!partidosService.cargando() && !partidosService.partidoActual()) {
+  <div class="cargando">Partido no encontrado.</div>
+}

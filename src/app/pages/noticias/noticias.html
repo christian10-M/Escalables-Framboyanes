@@ -4,16 +4,24 @@
     (textoCambia)="filtrar($event)">
   </app-barra-busqueda>
 
-  <app-seccion-header titulo="Noticias" subtitulo="Últimas noticias"></app-seccion-header>
+  <app-seccion-header titulo="Noticias"></app-seccion-header>
+
+  <app-btn-nuevo ruta="/noticias/nuevo" texto="Nueva Noticia"></app-btn-nuevo>
+
+
+  @if (noticiasService.cargando()) {
+    <p class="cargando-texto">Cargando noticias...</p>
+  }
+
   <div class="cards-grid">
-    @for (n of filtradas; track n.id) {
+    @for (n of noticiasService.noticias(); track n._id) {
       <app-card-rect
         [titulo]="n.titulo"
         [imagen]="n.imagen"
-        [link]="'/noticias/' + n.id">
+        [link]="'/noticias/' + n._id">
       </app-card-rect>
     }
-    @if (filtradas.length === 0) {
+    @if (!noticiasService.cargando() && noticiasService.noticias().length === 0) {
       <p class="sin-resultados">No se encontraron noticias.</p>
     }
   </div>

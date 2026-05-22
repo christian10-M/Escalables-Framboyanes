@@ -1,0 +1,77 @@
+<div class="pagina-contenido">
+  <h2 class="form-titulo">{{ esEdicion ? 'Editar Partido' : 'Nuevo Partido' }}</h2>
+
+  <div class="form-card">
+
+    <div class="campo">
+      <label>Rival *</label>
+      <input [(ngModel)]="partido.rival" placeholder="Nombre del equipo rival">
+    </div>
+
+    <div class="campo">
+      <label>Competencia *</label>
+      <select [(ngModel)]="partido.competencia">
+        <option value="">Selecciona competencia</option>
+        @for (c of competenciasService.competencias(); track c._id) {
+          <option [value]="c._id">{{ c.nombre }} — {{ c.temporada }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="fila-2">
+      <div class="campo">
+        <label>Fecha y hora *</label>
+        <input type="datetime-local" [(ngModel)]="partido.fecha">
+      </div>
+      <div class="campo">
+        <label>Lugar</label>
+        <input [(ngModel)]="partido.lugar" placeholder="Cancha / Ciudad">
+      </div>
+    </div>
+
+    <div class="fila-2">
+      <div class="campo">
+        <label>Condición</label>
+        <select [(ngModel)]="partido.esLocal">
+          <option [ngValue]="true">Local</option>
+          <option [ngValue]="false">Visitante</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label>¿Ya se jugó?</label>
+        <select [(ngModel)]="partido.jugado">
+          <option [ngValue]="false">No (próximo)</option>
+          <option [ngValue]="true">Sí (jugado)</option>
+        </select>
+      </div>
+    </div>
+
+    @if (partido.jugado) {
+      <div class="fila-2">
+        <div class="campo">
+          <label>Goles Framboyanes</label>
+          <input type="number" [(ngModel)]="partido.golesLocal" placeholder="0">
+        </div>
+        <div class="campo">
+          <label>Goles rival</label>
+          <input type="number" [(ngModel)]="partido.golesVisitante" placeholder="0">
+        </div>
+      </div>
+    }
+
+    <div class="campo">
+      <label>URL de imagen</label>
+      <input [(ngModel)]="partido.imagen" placeholder="https://...">
+    </div>
+
+    @if (error) { <p class="error-msg">{{ error }}</p> }
+
+    <div class="form-botones">
+      <button class="btn-cancelar" (click)="cancelar()">Cancelar</button>
+      <button class="btn-guardar" (click)="guardar()" [disabled]="guardando">
+        {{ guardando ? 'Guardando...' : (esEdicion ? 'Actualizar' : 'Crear partido') }}
+      </button>
+    </div>
+
+  </div>
+</div>

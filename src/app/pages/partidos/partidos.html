@@ -4,23 +4,40 @@
     (textoCambia)="filtrar($event)">
   </app-barra-busqueda>
 
-  <app-seccion-header titulo="Partidos" subtitulo="Próximos partidos"></app-seccion-header>
+  <app-seccion-header titulo="Partidos"></app-seccion-header>
+  <app-btn-nuevo ruta="/partidos/nuevo" texto="Nuevo Partido"></app-btn-nuevo>
+
+  @if (partidosService.cargando()) {
+    <p class="cargando-texto">Cargando partidos...</p>
+  }
+
+  <app-seccion-header titulo="" subtitulo="Próximos partidos"></app-seccion-header>
   <div class="cards-grid">
-    @for (p of proximosFiltrados; track p.id) {
-      <app-card-rect [titulo]="p.titulo" [detalle]="p.detalle" [imagen]="p.imagen" [link]="'/partidos'"></app-card-rect>
+    @for (p of proximosFiltrados; track p._id) {
+      <app-card-rect
+        [titulo]="'Framboyanes vs ' + p.rival"
+        [detalle]="(p.fecha | date:'dd MMM yyyy') || ''"
+        [imagen]="p.imagen"
+        [link]="'/partidos/' + p._id">
+      </app-card-rect>
     }
-    @if (proximosFiltrados.length === 0) {
-      <p class="sin-resultados">Sin resultados.</p>
+    @if (!partidosService.cargando() && proximosFiltrados.length === 0) {
+      <p class="sin-resultados">Sin próximos partidos.</p>
     }
   </div>
 
   <app-seccion-header titulo="" subtitulo="Últimos partidos"></app-seccion-header>
   <div class="cards-grid">
-    @for (p of ultimosFiltrados; track p.id) {
-      <app-card-rect [titulo]="p.titulo" [detalle]="p.detalle" [imagen]="p.imagen" [link]="'/partidos'"></app-card-rect>
+    @for (p of ultimosFiltrados; track p._id) {
+      <app-card-rect
+        [titulo]="'Framboyanes vs ' + p.rival"
+        [detalle]="p.golesLocal + ' - ' + p.golesVisitante"
+        [imagen]="p.imagen"
+        [link]="'/partidos/' + p._id">
+      </app-card-rect>
     }
-    @if (ultimosFiltrados.length === 0) {
-      <p class="sin-resultados">Sin resultados.</p>
+    @if (!partidosService.cargando() && ultimosFiltrados.length === 0) {
+      <p class="sin-resultados">Sin partidos jugados.</p>
     }
   </div>
 </div>

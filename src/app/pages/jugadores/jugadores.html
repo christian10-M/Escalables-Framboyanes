@@ -6,20 +6,22 @@
 
   <app-seccion-header titulo="Jugadores"></app-seccion-header>
 
-  @if (auth.esAdmin()) {
-    <a routerLink="/jugadores/nuevo" class="btn-nuevo">+ Nuevo Jugador</a>
+  <app-btn-nuevo ruta="/jugadores/nuevo" texto="Nuevo Jugador"></app-btn-nuevo>
+
+
+  @if (jugadoresService.cargando()) {
+    <p class="cargando-texto">Cargando jugadores...</p>
   }
 
   <div class="cards-grid">
-    @for (j of filtrados; track j._id) {
-      <a class="card-circulo" [routerLink]="['/jugadores', j._id]">
-        <div class="card-circulo-foto"
-             [style.backgroundImage]="j.imagen ? 'url(' + j.imagen + ')' : 'none'">
-        </div>
-        <p class="card-circulo-nombre">{{ j.nombre }}</p>
-      </a>
+    @for (j of jugadoresService.jugadores(); track j._id) {
+      <app-card-circulo
+        [nombre]="j.nombre"
+        [imagen]="j.imagen"
+        [link]="'/jugadores/' + j._id">
+      </app-card-circulo>
     }
-    @if (filtrados.length === 0) {
+    @if (!jugadoresService.cargando() && jugadoresService.jugadores().length === 0) {
       <p class="sin-resultados">No se encontraron jugadores.</p>
     }
   </div>

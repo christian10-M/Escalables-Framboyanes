@@ -1,38 +1,33 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { DatePipe } from '@angular/common';
-import { ApiService } from '../../services/api.service';
+import { JugadoresService } from '../../services/jugadores.service';
 import { AdminAcciones } from '../../components/admin-acciones/admin-acciones';
+import { BotonVolver } from '../../components/boton-volver/boton-volver';
 
 @Component({
   selector: 'app-jugador-detalle',
   standalone: true,
-  imports: [AdminAcciones, DatePipe],
+  imports: [AdminAcciones, DatePipe, RouterLink, BotonVolver],
   templateUrl: './jugador-detalle.html',
   styleUrl: './jugador-detalle.css'
 })
 export class JugadorDetalle implements OnInit {
 
-  jugador: any = null;
-  cargando = true;
-
   constructor(
     private route: ActivatedRoute,
-    private api: ApiService,
+    public jugadoresService: JugadoresService,
     private router: Router
   ) {}
 
   ngOnInit() {
     const id = this.route.snapshot.paramMap.get('id')!;
-    this.api.getJugador(id).subscribe({
-      next: (data) => { this.jugador = data; this.cargando = false; },
-      error: ()     => { this.cargando = false; }
-    });
+    this.jugadoresService.cargarUno(id);
   }
 
   eliminar() {
     const id = this.route.snapshot.paramMap.get('id')!;
-    this.api.eliminarJugador(id).subscribe(() => {
+    this.jugadoresService.eliminar(id).subscribe(() => {
       this.router.navigate(['/jugadores']);
     });
   }

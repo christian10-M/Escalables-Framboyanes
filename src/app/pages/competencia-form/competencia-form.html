@@ -1,0 +1,53 @@
+<div class="pagina-contenido">
+  <h2 class="form-titulo">{{ esEdicion ? 'Editar Competencia' : 'Nueva Competencia' }}</h2>
+
+  <div class="form-card">
+
+    <div class="campo">
+      <label>Nombre *</label>
+      <input [(ngModel)]="competencia.nombre" placeholder="Liga Municipal 2025">
+    </div>
+
+    <div class="fila-2">
+      <div class="campo">
+        <label>Tipo *</label>
+        <select [(ngModel)]="competencia.tipo">
+          <option value="">Selecciona tipo</option>
+          <option value="Liga Futbol 11">Liga Futbol 11</option>
+          <option value="Liga Futbol 7">Liga Futbol 7</option>
+          <option value="Copa">Copa</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label>Temporada *</label>
+        <input [(ngModel)]="competencia.temporada" placeholder="2025-2026">
+      </div>
+    </div>
+
+    <div class="campo">
+      <label>Descripción</label>
+      <textarea [(ngModel)]="competencia.descripcion" rows="4"
+                placeholder="Descripción opcional..."></textarea>
+    </div>
+
+    <div class="campo">
+      <label>URL de imagen</label>
+      <input [(ngModel)]="competencia.imagen" placeholder="https://...">
+    </div>
+
+    <div class="campo-check">
+      <input type="checkbox" [(ngModel)]="competencia.activa" id="activa">
+      <label for="activa">Competencia activa</label>
+    </div>
+
+    @if (error) { <p class="error-msg">{{ error }}</p> }
+
+    <div class="form-botones">
+      <button class="btn-cancelar" (click)="cancelar()">Cancelar</button>
+      <button class="btn-guardar" (click)="guardar()" [disabled]="guardando">
+        {{ guardando ? 'Guardando...' : (esEdicion ? 'Actualizar' : 'Crear competencia') }}
+      </button>
+    </div>
+
+  </div>
+</div>

@@ -1,4 +1,3 @@
-<!-- PORTADA HERO -->
 <section class="hero">
   <div class="hero-overlay">
     <img src="assets/escudo.png" alt="Framboyanes FC" class="hero-escudo">
@@ -8,46 +7,57 @@
   </div>
 </section>
 
-<!-- CONTENIDO -->
 <div class="pagina-contenido">
 
-  <!-- COMPETENCIAS -->
   <app-seccion-header titulo="Competencias"></app-seccion-header>
   <div class="cards-grid">
-    @for (c of competencias; track c.id) {
-      <app-card-circulo
-        [nombre]="c.nombre"
-        [imagen]="c.imagen"
-        [link]="'/competencias'">
+    @for (c of homeService.competencias(); track c._id) {
+      <app-card-circulo [nombre]="c.nombre" [imagen]="c.imagen"
+                        [link]="'/competencias/' + c._id">
       </app-card-circulo>
     }
-    <a routerLink="/competencias" class="btn-ver-mas">Ver más</a>
-  </div>
-
-  <!-- JUGADORES -->
-  <app-seccion-header titulo="Jugadores"></app-seccion-header>
-  <div class="cards-grid">
-    @for (j of jugadores; track j.id) {
-      <app-card-circulo
-        [nombre]="j.nombre"
-        [imagen]="j.imagen"
-        [link]="'/jugadores/' + j._id">
-      </app-card-circulo>
+    @if (homeService.hayMasCompetencias()) {
+      <a routerLink="/competencias" class="btn-ver-mas">Ver más</a>
     }
-    <a routerLink="/jugadores" class="btn-ver-mas">Ver más</a>
   </div>
 
-  <!-- NOTICIAS -->
-  <app-seccion-header titulo="Noticias"></app-seccion-header>
+  <app-seccion-header titulo="Partidos"></app-seccion-header>
   <div class="cards-grid">
-    @for (n of noticias; track n.id) {
+    @for (p of homeService.partidos(); track p._id) {
       <app-card-rect
-        [titulo]="n.titulo"
-        [imagen]="n.imagen"
-        [link]="'/noticias/' + n.id">
+        [titulo]="'Framboyanes vs ' + p.rival"
+        [detalle]="p.jugado ? (p.golesLocal + ' - ' + p.golesVisitante) : ''"
+        [imagen]="p.imagen"
+        [link]="'/partidos/' + p._id">
       </app-card-rect>
     }
-    <a routerLink="/noticias" class="btn-ver-mas">Ver más</a>
+    @if (homeService.hayMasPartidos()) {
+      <a routerLink="/partidos" class="btn-ver-mas">Ver más</a>
+    }
+  </div>
+
+  <app-seccion-header titulo="Jugadores"></app-seccion-header>
+  <div class="cards-grid">
+    @for (j of homeService.jugadores(); track j._id) {
+      <app-card-circulo [nombre]="j.nombre" [imagen]="j.imagen"
+                        [link]="'/jugadores/' + j._id">
+      </app-card-circulo>
+    }
+    @if (homeService.hayMasJugadores()) {
+      <a routerLink="/jugadores" class="btn-ver-mas">Ver más</a>
+    }
+  </div>
+
+  <app-seccion-header titulo="Noticias"></app-seccion-header>
+  <div class="cards-grid">
+    @for (n of homeService.noticias(); track n._id) {
+      <app-card-rect [titulo]="n.titulo" [imagen]="n.imagen"
+                     [link]="'/noticias/' + n._id">
+      </app-card-rect>
+    }
+    @if (homeService.hayMasNoticias()) {
+      <a routerLink="/noticias" class="btn-ver-mas">Ver más</a>
+    }
   </div>
 
 </div>

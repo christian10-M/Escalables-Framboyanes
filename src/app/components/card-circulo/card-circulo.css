@@ -1,3 +1,7 @@
+:host {
+  display: contents;
+}
+
 .card-circulo {
   display: flex;
   flex-direction: column;

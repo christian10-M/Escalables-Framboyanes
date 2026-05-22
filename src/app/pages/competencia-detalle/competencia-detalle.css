@@ -1,0 +1,50 @@
+.pagina-contenido {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 24px 60px;
+}
+.btn-regresar {
+  display: inline-block;
+  margin-bottom: 24px;
+  background: #8B0000;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: 0.2s;
+}
+.btn-regresar:hover { background: #a50000; }
+.comp-header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.comp-avatar {
+  width: 90px; height: 90px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #8B0000;
+  flex-shrink: 0;
+}
+.comp-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.comp-nombre { font-size: 1.8rem; font-weight: 900; margin: 0 0 8px; }
+.comp-tipo {
+  background: #8B0000;
+  color: white;
+  padding: 3px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-right: 8px;
+}
+.comp-temporada { color: #666; font-size: 0.9rem; }
+.card-roja {
+  background: white;
+  border: 2px solid #8B0000;
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 16px;
+}
+.cargando { text-align: center; padding: 80px; color: #888; }

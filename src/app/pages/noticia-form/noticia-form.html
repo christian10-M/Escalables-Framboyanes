@@ -1,0 +1,42 @@
+<div class="pagina-contenido">
+  <h2 class="form-titulo">{{ esEdicion ? 'Editar Noticia' : 'Nueva Noticia' }}</h2>
+
+  <div class="form-card">
+
+    <div class="campo">
+      <label>Título *</label>
+      <input [(ngModel)]="noticia.titulo" placeholder="Título de la noticia">
+    </div>
+
+    <div class="campo">
+      <label>Categoría</label>
+      <select [(ngModel)]="noticia.categoria">
+        <option value="general">General</option>
+        <option value="fichaje">Fichaje</option>
+        <option value="partido">Partido</option>
+        <option value="multimedia">Multimedia</option>
+      </select>
+    </div>
+
+    <div class="campo">
+      <label>Contenido *</label>
+      <textarea [(ngModel)]="noticia.contenido" rows="8"
+                placeholder="Escribe el contenido..."></textarea>
+    </div>
+
+    <div class="campo">
+      <label>URL de imagen</label>
+      <input [(ngModel)]="noticia.imagen" placeholder="https://...">
+    </div>
+
+    @if (error) { <p class="error-msg">{{ error }}</p> }
+
+    <div class="form-botones">
+      <button class="btn-cancelar" (click)="cancelar()">Cancelar</button>
+      <button class="btn-guardar" (click)="guardar()" [disabled]="guardando">
+        {{ guardando ? 'Guardando...' : (esEdicion ? 'Actualizar' : 'Crear noticia') }}
+      </button>
+    </div>
+
+  </div>
+</div>
